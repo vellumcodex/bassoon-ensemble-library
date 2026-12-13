@@ -7,7 +7,7 @@
 var CONFIG = {
   dataPath: 'data/ensemble-scores.xlsx',
   sheetName: 'Scores',
-  requirePassword: true,
+  requirePassword: false,
   password: 'bel2026',
   authStorageKey: 'bel_auth_v1'
 };
