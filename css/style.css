@@ -14,6 +14,16 @@
   --jp: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
   --mono: "SFMono-Regular", Consolas, "Courier New", monospace;
   --max-w: 1600px;
+  --toolbar-bg: rgba(245,241,232,.92);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg:#12110e; --bg-alt:#1a1814; --panel:#1c1a16;
+  --ink:#ede7da; --ink-soft:#d3ccbd; --ink-muted:#a39b8b; --ink-faint:#756e61;
+  --rule:#35312a; --rule-soft:#2c2923;
+  --accent:#c9b48a; --accent-soft:#a88e62; --accent-pale:#3a3226;
+  --toolbar-bg: rgba(18,17,14,.92);
+  color-scheme: dark;
 }
 
 *,*::before,*::after { box-sizing: border-box; }
@@ -64,7 +74,10 @@ input, select { font-family:inherit; color:inherit; background:transparent; bord
   background-size:cover; background-position:center 40%; background-repeat:no-repeat;
   position:relative;
 }
-.header-inner { max-width:var(--max-w); margin:0 auto; padding:40px 32px; display:flex; align-items:center; justify-content:space-between; gap:32px; position:relative; z-index:1; }
+.header-top { max-width:var(--max-w); margin:0 auto; padding:14px 32px 0; display:flex; align-items:center; justify-content:space-between; gap:16px; position:relative; z-index:1; }
+.header-top .fa-home { color:#e8dcc5; text-shadow:0 1px 3px rgba(0,0,0,0.6); }
+.header-top .fa-home:hover { color:#faf8f3; }
+.header-inner { max-width:var(--max-w); margin:0 auto; padding:16px 32px 40px; display:flex; align-items:center; justify-content:space-between; gap:32px; position:relative; z-index:1; }
 .brand { display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
 .brand-title { font-family:var(--serif); font-weight:400; font-size:32px; margin:0; line-height:1.1; color:#faf8f3; letter-spacing:0.01em; text-shadow:0 2px 6px rgba(0,0,0,0.6); }
 .brand-sub { font-family:var(--jp); font-size:12px; letter-spacing:.18em; color:#e8dcc5; margin:0; text-shadow:0 1px 3px rgba(0,0,0,0.6); }
@@ -73,7 +86,7 @@ input, select { font-family:inherit; color:inherit; background:transparent; bord
 .meta-label { font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:#d4c4a8; font-weight:600; text-shadow:0 1px 3px rgba(0,0,0,0.6); }
 .meta-value { font-family:var(--serif); font-size:26px; color:#faf8f3; font-variant-numeric:tabular-nums; text-shadow:0 2px 6px rgba(0,0,0,0.6); line-height:1; }
 
-.toolbar { border-bottom:1px solid var(--rule); background:rgba(245,241,232,.92); position:sticky; top:0; z-index:10; }
+.toolbar { border-bottom:1px solid var(--rule); background:var(--toolbar-bg); position:sticky; top:0; z-index:10; }
 .toolbar-inner { max-width:var(--max-w); margin:0 auto; padding:12px 32px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
 .search-wrap { position:relative; flex:1; max-width:520px; display:flex; align-items:center; }
 .search-icon { position:absolute; left:12px; width:16px; height:16px; color:var(--ink-muted); pointer-events:none; }
@@ -351,7 +364,8 @@ input, select { font-family:inherit; color:inherit; background:transparent; bord
 
 /* ==== Responsive: Tablet (1024px and below) ==== */
 @media (max-width: 1024px) {
-  .header-inner { flex-direction:column; align-items:flex-start; gap:16px; padding:32px 24px; }
+  .header-top { padding:12px 24px 0; }
+  .header-inner { flex-direction:column; align-items:flex-start; gap:16px; padding:12px 24px 32px; }
   .header-meta { width:100%; gap:24px; }
   .meta-item { align-items:flex-start; }
   .brand-title { font-size:28px; }
@@ -368,7 +382,8 @@ input, select { font-family:inherit; color:inherit; background:transparent; bord
 /* ==== Responsive: Phone (600px and below) ==== */
 @media (max-width: 600px) {
   html, body { font-size:13px; }
-  .header-inner { padding:24px 16px; }
+  .header-top { padding:10px 16px 0; }
+  .header-inner { padding:8px 16px 24px; }
   .brand-title { font-size:24px; line-height:1.15; }
   .brand-sub { font-size:11px; letter-spacing:0.14em; }
   .header-meta { gap:20px; }
