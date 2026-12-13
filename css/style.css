@@ -74,10 +74,13 @@ input, select { font-family:inherit; color:inherit; background:transparent; bord
   background-size:cover; background-position:center 40%; background-repeat:no-repeat;
   position:relative;
 }
-.header-top { max-width:var(--max-w); margin:0 auto; padding:14px 32px 0; display:flex; align-items:center; justify-content:space-between; gap:16px; position:relative; z-index:1; }
-.header-top .fa-home { color:#e8dcc5; text-shadow:0 1px 3px rgba(0,0,0,0.6); }
+/* home link + theme toggle: overlaid, so the header keeps its original height */
+.header-top { position:absolute; inset:0; z-index:2; max-width:var(--max-w); margin:0 auto; pointer-events:none; }
+.header-top .fa-home { position:absolute; top:8px; left:32px; min-height:28px; pointer-events:auto; color:#e8dcc5; text-shadow:0 1px 3px rgba(0,0,0,0.6); }
 .header-top .fa-home:hover { color:#faf8f3; }
-.header-inner { max-width:var(--max-w); margin:0 auto; padding:16px 32px 40px; display:flex; align-items:center; justify-content:space-between; gap:32px; position:relative; z-index:1; }
+.header-top .fa-toggle { position:absolute; top:50%; right:32px; transform:translateY(-50%); pointer-events:auto; }
+.header-meta { padding-right:68px; }
+.header-inner { max-width:var(--max-w); margin:0 auto; padding:40px 32px; display:flex; align-items:center; justify-content:space-between; gap:32px; position:relative; z-index:1; }
 .brand { display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
 .brand-title { font-family:var(--serif); font-weight:400; font-size:32px; margin:0; line-height:1.1; color:#faf8f3; letter-spacing:0.01em; text-shadow:0 2px 6px rgba(0,0,0,0.6); }
 .brand-sub { font-family:var(--jp); font-size:12px; letter-spacing:.18em; color:#e8dcc5; margin:0; text-shadow:0 1px 3px rgba(0,0,0,0.6); }
@@ -364,8 +367,11 @@ input, select { font-family:inherit; color:inherit; background:transparent; bord
 
 /* ==== Responsive: Tablet (1024px and below) ==== */
 @media (max-width: 1024px) {
-  .header-top { padding:12px 24px 0; }
-  .header-inner { flex-direction:column; align-items:flex-start; gap:16px; padding:12px 24px 32px; }
+  .header-top .fa-home { left:24px; }
+  .header-top .fa-toggle { top:24px; right:24px; transform:none; }
+  .header-meta { padding-right:0; }
+  .brand { padding-right:60px; }
+  .header-inner { flex-direction:column; align-items:flex-start; gap:16px; padding:32px 24px; }
   .header-meta { width:100%; gap:24px; }
   .meta-item { align-items:flex-start; }
   .brand-title { font-size:28px; }
@@ -382,8 +388,9 @@ input, select { font-family:inherit; color:inherit; background:transparent; bord
 /* ==== Responsive: Phone (600px and below) ==== */
 @media (max-width: 600px) {
   html, body { font-size:13px; }
-  .header-top { padding:10px 16px 0; }
-  .header-inner { padding:8px 16px 24px; }
+  .header-top .fa-home { top:2px; left:16px; min-height:22px; }
+  .header-top .fa-toggle { top:16px; right:16px; }
+  .header-inner { padding:24px 16px; }
   .brand-title { font-size:24px; line-height:1.15; }
   .brand-sub { font-size:11px; letter-spacing:0.14em; }
   .header-meta { gap:20px; }
